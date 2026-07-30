@@ -361,6 +361,13 @@
   .dropdown-inner a:hover{background:var(--panel);color:var(--ink)}
   .dropdown-inner a::after{display:none!important}
   @media(max-width:880px){.nav-item{display:block}.nav-item>a{display:block}.nav-item>.dropdown{display:none}.nav-item .caret{display:none}}
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(37,211,102,.45);transition:transform .25s,box-shadow .25s;animation:wa-in .5s ease .8s both}
+  .wa-float:hover{transform:scale(1.08);box-shadow:0 12px 34px rgba(37,211,102,.6)}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  .wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;opacity:.5;animation:wa-pulse 2.4s infinite;z-index:-1}
+  @keyframes wa-pulse{0%{transform:scale(1);opacity:.5}70%{transform:scale(1.6);opacity:0}100%{opacity:0}}
+  @keyframes wa-in{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+  @media(max-width:560px){.wa-float{right:16px;bottom:16px;width:54px;height:54px}}
 </style>
 </head>
 <body>
@@ -593,5 +600,8 @@
   });
 </script>
 
+<a class="wa-float" href="https://wa.me/919650247027?text=Hi%20Rohan%2C%20I%20saw%20Building10X%20and%20wanted%20to%20talk" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16.004 0h-.008C7.174 0 .002 7.174.002 16c0 3.5 1.128 6.744 3.045 9.378L1.05 31.13l5.96-1.905A15.9 15.9 0 0 0 16.004 32C24.83 32 32 24.826 32 16S24.83 0 16.004 0zm9.318 22.594c-.386 1.09-1.92 1.995-3.143 2.26-.836.178-1.928.32-5.604-1.204-4.704-1.948-7.733-6.728-7.969-7.038-.226-.31-1.9-2.53-1.9-4.826 0-2.295 1.166-3.42 1.636-3.9.386-.394.92-.574 1.434-.574.166 0 .315.008.45.015.386.017.58.04.835.65.317.764 1.09 2.652 1.182 2.846.094.193.188.456.06.766-.12.32-.226.46-.452.715-.226.255-.44.45-.666.724-.207.24-.44.498-.18.946.26.44 1.156 1.906 2.48 3.087 1.71 1.524 3.13 2.003 3.625 2.21.367.153.804.117 1.072-.17.34-.367.755-.976 1.178-1.576.3-.43.68-.482 1.078-.332.406.14 2.578 1.214 3.02 1.434.44.22.732.328.84.512.107.184.107 1.062-.28 2.152z" fill="#fff"/></svg>
+</a>
 </body>
 </html>
