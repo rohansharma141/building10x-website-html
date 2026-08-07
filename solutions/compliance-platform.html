@@ -50,8 +50,8 @@
 
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-  :root, html[data-theme="dark"]{--bg:#0a0c0e;--bg-soft:#0f1316;--panel:#14191d;--panel-2:#171d22;--line:#1e262c;--line-bright:#2c353b;--ink:#eef2f3;--ink-dim:#9aa6ac;--ink-faint:#7c8890;--accent:#bdf84a;--accent-2:#4ad6f8;--accent-glow:rgba(189,248,74,.22);--x-text:#0a0c0e;--grid-rgb:255,255,255;--grid-op:.018;--amber:#f5b845}
-  html[data-theme="light"]{--bg:#f4f3ef;--bg-soft:#ffffff;--panel:#ffffff;--panel-2:#fbfbf8;--line:#e8e6df;--line-bright:#d8d5cc;--ink:#16181c;--ink-dim:#5a5d63;--ink-faint:#6b6d67;--accent:#1a6b3c;--accent-2:#c2502a;--accent-glow:rgba(26,107,60,.15);--x-text:#ffffff;--grid-rgb:120,120,120;--grid-op:.035;--amber:#b5701a}
+  :root, html[data-theme="dark"]{--bg:#0a0c0e;--bg-soft:#0f1316;--panel:#14191d;--panel-2:#171d22;--line:#1e262c;--line-bright:#2c353b;--ink:#eef2f3;--ink-dim:#9aa6ac;--ink-faint:#7c8890;--accent:#bdf84a;--accent-2:#4ad6f8;--accent-glow:rgba(189,248,74,.16);--x-text:#0a0c0e;--grid-rgb:255,255,255;--grid-op:.018;--amber:#f5b845;--shadow:0 40px 90px rgba(0,0,0,.5)}
+  html[data-theme="light"]{--bg:#f4f3ef;--bg-soft:#ffffff;--panel:#ffffff;--panel-2:#fbfbf8;--line:#e8e6df;--line-bright:#d8d5cc;--ink:#16181c;--ink-dim:#5a5d63;--ink-faint:#6b6d67;--accent:#1a6b3c;--accent-2:#c2502a;--accent-glow:rgba(26,107,60,.12);--x-text:#ffffff;--grid-rgb:120,120,120;--grid-op:.035;--shadow:0 30px 70px rgba(20,30,20,.10)}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--ink);font-family:'Sora',sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .55s ease,color .55s ease;zoom:1.10}
@@ -59,6 +59,7 @@
   body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(var(--grid-rgb),var(--grid-op)) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--grid-rgb),var(--grid-op)) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 80%)}
   body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background:radial-gradient(ellipse 60% 50% at 78% -8%,var(--accent-glow),transparent 60%)}
   .wrap{max-width:1380px;margin:0 auto;padding:0 40px;position:relative;z-index:2}
+  @media(max-width:640px){.wrap{padding:0 22px}}
 
   header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line);transition:all .55s}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
@@ -76,51 +77,72 @@
   .nav-item .caret{font-size:.58rem;opacity:.7;margin-left:4px}
   .nav-item>.dropdown{position:absolute;top:100%;left:-12px;padding-top:14px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s;z-index:60}
   .nav-item:hover>.dropdown{opacity:1;visibility:visible;transform:translateY(0)}
-  .dropdown-inner{background:var(--bg-soft);border:1px solid var(--line-bright);border-radius:12px;padding:8px;min-width:242px;display:flex;flex-direction:column;gap:2px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+  .dropdown-inner{background:var(--bg-soft);border:1px solid var(--line-bright);border-radius:12px;padding:8px;min-width:250px;display:flex;flex-direction:column;gap:2px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
   .dropdown-inner a{padding:9px 12px;border-radius:8px;font-size:.86rem;color:var(--ink-dim);white-space:nowrap}
   .dropdown-inner a:hover{background:var(--panel);color:var(--ink)}
+  .dropdown-inner a.dd-all{color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);margin-bottom:5px;padding-bottom:11px}
+  .dropdown-inner a.dd-custom{border-top:1px solid var(--line);margin-top:5px;padding-top:12px;color:var(--accent)}
   .toggle{width:52px;height:26px;border:1px solid var(--line-bright);border-radius:100px;position:relative;cursor:pointer;display:flex;align-items:center;padding:0 4px;background:var(--panel);transition:all .55s}
   .toggle .ico{font-size:.8rem;line-height:1;opacity:.5;transition:opacity .3s}.toggle .moon{margin-right:auto}.toggle .sun{margin-left:auto}
   html[data-theme="dark"] .toggle .moon{opacity:1}html[data-theme="light"] .toggle .sun{opacity:1}
   .toggle::after{content:"";width:18px;height:18px;background:var(--accent);border-radius:50%;position:absolute;top:50%;transform:translateY(-50%);left:4px;transition:left .35s cubic-bezier(.5,0,.2,1),background .55s}
   html[data-theme="light"] .toggle::after{left:28px}
   .menu-btn{display:none;background:transparent;border:1px solid var(--line-bright);border-radius:9px;color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer;width:46px;height:44px;align-items:center;justify-content:center}
-  @media(max-width:880px){.menu-btn{display:flex}.nav-right .nav-cta{display:none}.nav-right{gap:14px;margin-right:14px}.nav-links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg-soft);border-bottom:1px solid var(--line);padding:8px 0;max-height:0;overflow:hidden;opacity:0;pointer-events:none;transition:max-height .35s ease,opacity .3s ease,padding .3s ease}header.mobile-open .nav-links{max-height:620px;opacity:1;pointer-events:auto;padding:14px 0}.nav-links a{padding:13px 40px;font-size:1rem}.nav-item{display:block}.nav-item>a{display:block}.nav-item>.dropdown{display:none}.nav-item .caret{display:none}}
+  @media(max-width:880px){.menu-btn{display:flex}.nav-right .nav-cta{display:none}.nav-right{gap:14px;margin-right:14px}.nav-links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg-soft);border-bottom:1px solid var(--line);padding:8px 0;max-height:0;overflow:hidden;opacity:0;pointer-events:none;transition:max-height .35s ease,opacity .3s ease,padding .3s ease}header.mobile-open .nav-links{max-height:640px;opacity:1;pointer-events:auto;padding:14px 0}.nav-links a{padding:13px 40px;font-size:1rem}.nav-item{display:block}.nav-item>a{display:block}.nav-item>.dropdown{display:none}.nav-item .caret{display:none}}
 
-  .article-wrap{max-width:920px;margin:0 auto;padding:0 40px;position:relative;z-index:2}
-  @media(max-width:640px){.article-wrap{padding:0 22px}}
-  .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:52px 0 0}
+  /* Hero — full width, 2 columns like the homepage */
+  .det-hero{padding:46px 0 34px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}}
+  .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
   .breadcrumb a{color:var(--ink-faint);text-decoration:none}.breadcrumb a:hover{color:var(--accent)}.breadcrumb .sep{opacity:.4}
-  .demo-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin:24px 0 0}
+  .demo-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
   .demo-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 color-mix(in srgb,var(--amber) 60%,transparent);animation:pulse 2.4s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--amber) 55%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
-  .hero-ic{width:52px;height:52px;border-radius:13px;background:color-mix(in srgb,var(--accent) 12%,var(--panel));display:flex;align-items:center;justify-content:center;border:1px solid var(--line-bright);margin:18px 0 6px}
-  .hero-ic svg{width:26px;height:26px;color:var(--accent)}
-  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.08;letter-spacing:-.025em;margin:12px 0 16px;color:var(--ink)}
-  .deck{font-size:1.15rem;line-height:1.6;color:var(--ink-dim);max-width:700px;margin-bottom:24px}
-  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid var(--line)}
-  .btn-primary{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:var(--x-text);text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;padding:12px 22px;border-radius:9px;transition:transform .2s,box-shadow .3s;border:none;cursor:pointer}
+  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.1rem,4.3vw,3.2rem);line-height:1.07;letter-spacing:-.025em;margin-bottom:18px;color:var(--ink)}
+  .deck{font-size:1.16rem;line-height:1.6;color:var(--ink-dim);margin-bottom:26px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-primary{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:var(--x-text);text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;padding:13px 24px;border-radius:9px;transition:transform .2s,box-shadow .3s;border:none;cursor:pointer}
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--accent-glow)}
-  .btn-ghost{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line-bright);color:var(--ink-dim);text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:.92rem;padding:12px 20px;border-radius:9px;transition:all .25s;background:transparent;cursor:pointer}
+  .btn-ghost{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line-bright);color:var(--ink-dim);text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:.92rem;padding:13px 22px;border-radius:9px;transition:all .25s;background:transparent;cursor:pointer}
   .btn-ghost:hover{border-color:var(--accent);color:var(--ink)}
-  .sol-body{padding:8px 0 40px}
-  .sol-body h2{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(1.5rem,2.5vw,1.95rem);letter-spacing:-.02em;color:var(--ink);margin:42px 0 14px}
-  .sol-body p{font-size:1.08rem;line-height:1.75;color:var(--ink-dim);margin-bottom:18px}
-  .sol-body p strong,.sol-body p b{color:var(--ink);font-weight:600}
-  .sol-body p em{color:var(--ink);font-style:italic}
-  .mech-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}
-  @media(max-width:640px){.mech-grid{grid-template-columns:1fr}}
-  .mech{border:1px solid var(--line-bright);border-radius:14px;background:var(--panel);padding:22px 22px}
+
+  /* Hero visual — a branded "product tile" per service (themeable) */
+  .hero-panel{position:relative;background:var(--panel);border:1px solid var(--line-bright);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .hp-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--ink-faint)}
+  .hp-bar i{width:9px;height:9px;border-radius:50%;background:var(--line-bright);display:inline-block}
+  .hp-bar .t{margin-left:6px}
+  .hp-body{position:relative;padding:40px 30px 42px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;min-height:288px;justify-content:center}
+  .hp-glow{position:absolute;inset:0;background:radial-gradient(ellipse 62% 52% at 50% 12%,var(--accent-glow),transparent 62%);pointer-events:none}
+  .hp-ic{position:relative;width:88px;height:88px;border-radius:22px;background:color-mix(in srgb,var(--accent) 13%,var(--panel));border:1px solid var(--line-bright);display:flex;align-items:center;justify-content:center}
+  .hp-ic svg{width:44px;height:44px;color:var(--accent)}
+  .hp-name{position:relative;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.3rem;letter-spacing:-.01em;color:var(--ink)}
+  .hp-chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:360px}
+  .hp-chips span{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-dim);border:1px solid var(--line-bright);border-radius:100px;padding:6px 12px;background:color-mix(in srgb,var(--accent) 5%,transparent)}
+
+  /* Body */
+  .det-body{padding:40px 0 20px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr}}
+  .panel-card{background:var(--panel);border:1px solid var(--line-bright);border-radius:16px;padding:28px 30px}
+  .panel-card h2{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.32rem;color:var(--ink);margin-bottom:12px;letter-spacing:-.01em}
+  .panel-card p{font-size:1.02rem;line-height:1.7;color:var(--ink-dim);margin:0}
+  .panel-card p strong,.panel-card p b{color:var(--ink);font-weight:600}
+  .panel-card p em{color:var(--ink);font-style:italic}
+  .section-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(1.5rem,2.5vw,2rem);letter-spacing:-.02em;color:var(--ink);margin:46px 0 18px}
+  .mech-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:760px){.mech-grid{grid-template-columns:1fr}}
+  .mech{border:1px solid var(--line-bright);border-radius:14px;background:var(--panel);padding:24px 26px}
   .mech .tag{display:block;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
-  .mech h4{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.05rem;color:var(--ink);margin-bottom:7px}
-  .mech p{font-size:.95rem;margin:0;color:var(--ink-dim);line-height:1.6}
-  .related{margin:16px 0 4px;padding:24px 26px;border:1px solid var(--line-bright);border-radius:16px;background:var(--panel-2)}
-  .related h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.05rem;color:var(--ink);margin-bottom:12px}
-  .related a{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.95rem;margin:4px 20px 4px 0}
+  .mech h4{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.08rem;color:var(--ink);margin-bottom:7px}
+  .mech p{font-size:.97rem;margin:0;color:var(--ink-dim);line-height:1.6}
+  .related{margin:40px 0 4px;padding:24px 28px;border:1px solid var(--line-bright);border-radius:16px;background:var(--panel-2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .related h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--ink);margin-right:8px}
+  .related a{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:.95rem;margin:2px 16px 2px 0}
   .related a:hover{gap:9px}
-  .cta-block{margin:44px 0 60px;padding:36px 34px;background:var(--panel);border:1px solid var(--line-bright);border-radius:16px;position:relative;overflow:hidden}
-  .cta-block::before{content:"";position:absolute;top:-40%;right:-15%;width:55%;height:200%;background:radial-gradient(ellipse 50% 40% at center,var(--accent-glow),transparent 65%);pointer-events:none;opacity:.6}
-  .cta-block p{position:relative;z-index:1;color:var(--ink-dim);font-size:1.02rem;margin-bottom:18px;max-width:640px}
+  .cta-block{margin:24px 0 66px;padding:40px 38px;background:var(--panel);border:1px solid var(--line-bright);border-radius:18px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .cta-block::before{content:"";position:absolute;top:-40%;right:-10%;width:50%;height:200%;background:radial-gradient(ellipse 50% 40% at center,var(--accent-glow),transparent 65%);pointer-events:none;opacity:.7}
+  .cta-block p{position:relative;z-index:1;color:var(--ink-dim);font-size:1.08rem;max-width:640px;margin:0}
   .cta-block p strong{color:var(--ink)}
   .cta-actions{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
 
@@ -166,7 +188,7 @@
     <a href="/" class="brand"><span class="mark">Building10<span class="x">X</span></span></a>
     <div class="nav-right">
       <div class="nav-links">
-        <span class="nav-item"><a href="/solutions/" class="current">Solutions <span class="caret">▾</span></a><span class="dropdown"><span class="dropdown-inner"><a href="/solutions/">Compliance Platform</a><a href="/solutions/">Automation</a><a href="/solutions/">E-commerce &amp; Trade-In</a><a href="/solutions/">Website Development</a><a href="/solutions/">Real Estate — Web, CRM &amp; AI</a><a href="/solutions/">AI Agents</a><a href="/solutions/">Restaurant Management System</a></span></span></span>
+        <span class="nav-item"><a href="/solutions/" class="current">Solutions <span class="caret">▾</span></a><span class="dropdown"><span class="dropdown-inner"><a href="/solutions/" class="dd-all">All services</a><a href="/solutions/compliance-platform.html">Compliance Platform</a><a href="/solutions/automation.html">Automation</a><a href="/solutions/ecommerce-trade-in.html">E-commerce &amp; Trade-In</a><a href="/solutions/website-development.html">Website Development</a><a href="/solutions/digital-marketing.html">Digital Marketing</a><a href="/solutions/real-estate.html">Real Estate — Web, CRM &amp; AI</a><a href="/solutions/ai-agents.html">AI Agents</a><a href="/solutions/restaurant-management-system.html">Restaurant Management System</a><a href="/#contact" class="dd-custom">Something else? Custom builds →</a></span></span></span>
         <a href="/#pricing">Pricing</a>
         <a href="/#work">Work</a>
         <a href="/blog/">Insights</a>
@@ -180,25 +202,40 @@
   </div></div>
 </header>
 
-<div class="article-wrap">
-  <div class="breadcrumb"><a href="/">Building10X</a><span class="sep">/</span><a href="/solutions/">Solutions</a><span class="sep">/</span><span>Compliance Platform</span></div>
-  <div class="hero-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 8-4-1-7-4-7-8V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-  <div class="demo-tag"><span class="dot"></span>Live demo on request</div>
-  <h1>Compliance Platform</h1>
-  <p class="deck">Compliance automation for advisory and certification firms — evidence collected for you, controls monitored continuously, mapped to every framework you run.</p>
-  <div class="hero-ctas">
-    <button type="button" class="btn-primary" data-demo="Compliance Platform">Book a demo <span aria-hidden="true">↗</span></button>
-    <a href="https://wa.me/919650247027?text=Hi%20Rohan%2C%20I%27d%20like%20a%20demo%20of%20your%20Compliance%20Platform%20solution." target="_blank" rel="noopener" class="btn-ghost">Ask on WhatsApp</a>
-  </div>
+<div class="wrap">
+  <section class="det-hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="breadcrumb"><a href="/">Building10X</a><span class="sep">/</span><a href="/solutions/">Solutions</a><span class="sep">/</span><span>Compliance Platform</span></div>
+        <div class="demo-tag"><span class="dot"></span>Live demo on request</div>
+        <h1>Compliance Platform</h1>
+        <p class="deck">Compliance automation for advisory and certification firms — evidence collected for you, controls monitored continuously, mapped to every framework you run.</p>
+        <div class="hero-ctas">
+          <button type="button" class="btn-primary" data-demo="Compliance Platform">Book a demo <span aria-hidden="true">↗</span></button>
+          <a href="https://wa.me/919650247027?text=Hi%20Rohan%2C%20I%27d%20like%20a%20demo%20of%20your%20Compliance%20Platform%20solution." target="_blank" rel="noopener" class="btn-ghost">Ask on WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-panel">
+          <div class="hp-bar"><i></i><i></i><i></i><span class="t">building10x</span></div>
+          <div class="hp-body">
+            <div class="hp-glow"></div>
+            <div class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 8-4-1-7-4-7-8V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div class="hp-name">Compliance Platform</div>
+            <div class="hp-chips"><span>Auto evidence</span><span>Continuous monitoring</span><span>Every framework</span><span>Multi-client</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <article class="sol-body">
-    <h2>The problem</h2>
-    <p>Compliance firms and their clients drown in manual evidence collection — screenshots, spreadsheets, and chasing teams for proof before every audit. It is repetitive, error-prone, and it does not scale as you add frameworks or clients.</p>
+  <div class="det-body">
+    <div class="two-col">
+      <div class="panel-card"><h2>The problem</h2><p>Compliance firms and their clients drown in manual evidence collection — screenshots, spreadsheets, and chasing teams for proof before every audit. It is repetitive, error-prone, and it does not scale as you add frameworks or clients.</p></div>
+      <div class="panel-card"><h2>How we approach it</h2><p>Instead of a point tool for a single standard, we build a platform that automates the boring, high-volume parts: it pulls evidence automatically, watches controls continuously, and maps everything to whichever frameworks apply — think <strong>Vanta, Drata or Scrut</strong>, but shaped around how an advisory or certification firm actually works across many clients.</p></div>
+    </div>
 
-    <h2>How we approach it</h2>
-    <p>Instead of a point tool for a single standard, we build a platform that automates the boring, high-volume parts: it pulls evidence automatically, watches controls continuously, and maps everything to whichever frameworks apply — think <strong>Vanta, Drata or Scrut</strong>, but shaped around how an advisory or certification firm actually works across many clients.</p>
-
-    <h2>What it does</h2>
+    <h2 class="section-title">What it does</h2>
     <div class="mech-grid">
       <div class="mech"><span class="tag">Evidence</span><h4>Auto-collected evidence</h4><p>Integrations pull proof on a schedule, so nobody is screenshotting a dashboard the night before an audit.</p></div>
       <div class="mech"><span class="tag">Monitoring</span><h4>Continuous control monitoring</h4><p>Controls are checked continuously, not once a quarter — drift is flagged when it happens, not months later.</p></div>
@@ -214,13 +251,13 @@
     </div>
 
     <div class="cta-block">
-      <p><strong>Compliance Platform</strong> is ready to walk through in a live demo — and it keeps getting better. Tell me what you're solving and I'll show you the current build. You'll talk directly to the engineer who made it. <strong>Need something that isn't listed?</strong> That's our favourite kind — we build custom too.</p>
+      <p><strong>Ready to see it?</strong> Book a live demo of Compliance Platform — or if you need something that isn't listed, we build custom for any industry.</p>
       <div class="cta-actions">
         <button type="button" class="btn-primary" data-demo="Compliance Platform">Book a demo <span aria-hidden="true">↗</span></button>
         <a href="/solutions/" class="btn-ghost">See all services</a>
       </div>
     </div>
-  </article>
+  </div>
 </div>
 
 <footer><div class="wrap"><div class="foot-inner">
@@ -234,7 +271,7 @@
     <button class="modal-close" id="demoClose" aria-label="Close">×</button>
     <div class="modal-eyebrow">◉ Book a live demo</div>
     <h3 id="demoModalTitle">Book a demo</h3>
-    <p class="modal-sub" id="demoSub">Tell me a bit about you and I'll set up a live walkthrough.</p>
+    <p class="modal-sub" id="demoSub">Tell us a bit about you and we'll set up a live walkthrough.</p>
     <form id="demoForm" action="https://formspree.io/f/mwvzwznp" method="POST">
       <input type="hidden" name="_subject" id="demoSubject" value="Demo request">
       <input type="hidden" name="service" id="demoService" value="">
@@ -270,8 +307,8 @@
   function decode(s){const t=document.createElement('textarea');t.innerHTML=s;return t.value;}
   function openDemo(raw){
     const service=raw?decode(raw):"";
-    if(service){dmService.value=service;dmSubject.value="Demo request — "+service;dmTitle.textContent="Book a demo — "+service;dmSub.textContent="Tell me a bit about you and I'll set up a live walkthrough of the "+service+".";dmMsg.value="I'd like a live demo of the "+service+". A bit about us: ";}
-    else{dmService.value="";dmSubject.value="Demo request";dmTitle.textContent="Book a demo";dmSub.textContent="Tell me a bit about you and I'll set up a live walkthrough of the closest build.";dmMsg.value="I'd like to book a live demo. What I'm trying to solve: ";}
+    if(service){dmService.value=service;dmSubject.value="Demo request — "+service;dmTitle.textContent="Book a demo — "+service;dmSub.textContent="Tell us a bit about you and we'll set up a live walkthrough of the "+service+".";dmMsg.value="I'd like a live demo of the "+service+". A bit about us: ";}
+    else{dmService.value="";dmSubject.value="Demo request";dmTitle.textContent="Book a demo";dmSub.textContent="Tell us a bit about you and we'll set up a live walkthrough of the closest build.";dmMsg.value="I'd like to book a live demo. What I'm trying to solve: ";}
     modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('dm-name').focus(),60);
   }
   function closeDemo(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
@@ -284,7 +321,7 @@
     e.preventDefault();const st=document.getElementById('demoStatus'),btn=demoForm.querySelector('button[type=submit]');
     st.className='modal-status';st.textContent='Sending…';btn.disabled=true;
     try{const res=await fetch(demoForm.action,{method:'POST',body:new FormData(demoForm),headers:{'Accept':'application/json'}});
-      if(res.ok){st.className='modal-status ok';st.textContent="✓ Got it — I'll reach out to schedule your demo shortly.";demoForm.reset();}
+      if(res.ok){st.className='modal-status ok';st.textContent="✓ Got it — we'll reach out to schedule your demo shortly.";demoForm.reset();}
       else{st.className='modal-status err';st.textContent='Something went wrong. Email hello@building10x.com.';}
     }catch(err){st.className='modal-status err';st.textContent='Network issue. Email hello@building10x.com.';}
     btn.disabled=false;
