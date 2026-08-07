@@ -116,6 +116,12 @@
   @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--amber) 55%,transparent)}70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}
   .svc-cta{display:inline-flex;align-items:center;gap:8px;color:var(--accent);text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;align-self:flex-start;background:transparent;border:none;cursor:pointer;padding:0}
   .svc-cta:hover{gap:11px}
+  .svc-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:2px}
+  .svc-more{color:var(--ink-dim);text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;transition:color .2s}
+  .svc-more:hover{color:var(--accent)}
+  .svc-custom{text-decoration:none;color:inherit;border-style:dashed;background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
+  .svc-custom:hover{border-style:solid}
+  .svc-custom .svc-ic{background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
 
   .foot-cta{margin:24px 0 64px;padding:36px 34px;background:var(--panel);border:1px solid var(--line-bright);border-radius:16px;position:relative;overflow:hidden}
   .foot-cta::before{content:"";position:absolute;top:-40%;right:-15%;width:55%;height:200%;background:radial-gradient(ellipse 50% 40% at center,var(--accent-glow),transparent 65%);pointer-events:none;opacity:.6}
@@ -198,7 +204,7 @@
       <div class="demo-tag"><span class="dot"></span>Live demo on request</div>
       <h2>Compliance Platform</h2>
       <p>Compliance automation in the spirit of <strong>Vanta, Drata or Scrut</strong> — but built for advisory and compliance firms across any framework. <strong>Auto-collected evidence, continuous control monitoring</strong>, and ongoing assessment mapped to each standard.</p>
-      <button type="button" class="svc-cta" data-demo="Compliance Platform">Book a demo →</button>
+      <div class="svc-actions"><a href="/solutions/compliance-platform.html" class="svc-more">Learn more →</a><button type="button" class="svc-cta" data-demo="Compliance Platform">Book a demo</button></div>
     </div>
 
     <!-- 2. Automation -->
@@ -207,7 +213,7 @@
       <div class="demo-tag"><span class="dot"></span>Live demo on request</div>
       <h2>Automation</h2>
       <p>Take repetitive work off your team — data syncs, alerts, and integrations that just run, hands-free, so the hours go back into the business.</p>
-      <button type="button" class="svc-cta" data-demo="Automation">Book a demo →</button>
+      <div class="svc-actions"><a href="/solutions/automation.html" class="svc-more">Learn more →</a><button type="button" class="svc-cta" data-demo="Automation">Book a demo</button></div>
     </div>
 
     <!-- 3. E-commerce & Trade-In -->
@@ -216,7 +222,7 @@
       <div class="demo-tag"><span class="dot"></span>Live demo on request</div>
       <h2>E-commerce &amp; Trade-In</h2>
       <p>A demoable online <strong>storefront plus back office</strong> — catalogue, pricing and configuration management, with a full API layer under the hood. Plus <strong>trade-in capabilities</strong> from 15 years inside enterprise commerce.</p>
-      <button type="button" class="svc-cta" data-demo="E-commerce &amp; Trade-In">Book a demo →</button>
+      <div class="svc-actions"><a href="/solutions/ecommerce-trade-in.html" class="svc-more">Learn more →</a><button type="button" class="svc-cta" data-demo="E-commerce &amp; Trade-In">Book a demo</button></div>
     </div>
 
     <!-- 4. Website Development -->
@@ -225,7 +231,7 @@
       <div class="demo-tag"><span class="dot"></span>Live demo on request</div>
       <h2>Website Development</h2>
       <p>Fast, modern, SEO-ready websites — designed, built and launched end to end. (This site is one of them.)</p>
-      <button type="button" class="svc-cta" data-demo="Website Development">Book a demo →</button>
+      <div class="svc-actions"><a href="/solutions/website-development.html" class="svc-more">Learn more →</a><button type="button" class="svc-cta" data-demo="Website Development">Book a demo</button></div>
     </div>
 
     <!-- 5. Real Estate — Web, CRM & AI -->
@@ -234,7 +240,7 @@
       <div class="demo-tag"><span class="dot"></span>Live demo on request</div>
       <h2>Real Estate — Web, CRM &amp; AI</h2>
       <p>Real estate websites, broker CRM, AI lead qualification and PropTech workflows — built from how brokers actually work, not how software assumes they do.</p>
-      <button type="button" class="svc-cta" data-demo="Real Estate — Web, CRM &amp; AI">Book a demo →</button>
+      <div class="svc-actions"><a href="/solutions/real-estate.html" class="svc-more">Learn more →</a><button type="button" class="svc-cta" data-demo="Real Estate — Web, CRM &amp; AI">Book a demo</button></div>
     </div>
 
     <!-- 6. AI agents -->
@@ -243,7 +249,7 @@
       <div class="demo-tag"><span class="dot"></span>Live demo on request</div>
       <h2>AI Agents</h2>
       <p>AI agents that qualify leads, answer questions and run workflows — grounded on your data so they stay accurate instead of hallucinating.</p>
-      <button type="button" class="svc-cta" data-demo="AI Agents">Book a demo →</button>
+      <div class="svc-actions"><a href="/solutions/ai-agents.html" class="svc-more">Learn more →</a><button type="button" class="svc-cta" data-demo="AI Agents">Book a demo</button></div>
     </div>
 
     <!-- 7. Restaurant Management System -->
@@ -252,8 +258,16 @@
       <div class="demo-tag"><span class="dot"></span>Live demo on request</div>
       <h2>Restaurant Management System</h2>
       <p>One system to run the whole floor and kitchen — <strong>POS, kitchen display (KDS), order management, billing and inventory</strong>, working together instead of four disconnected tools.</p>
-      <button type="button" class="svc-cta" data-demo="Restaurant Management System">Book a demo →</button>
+      <div class="svc-actions"><a href="/solutions/restaurant-management-system.html" class="svc-more">Learn more →</a><button type="button" class="svc-cta" data-demo="Restaurant Management System">Book a demo</button></div>
     </div>
+
+    <!-- 8. Custom / Something else -->
+    <a href="/#contact" class="svc-card svc-custom">
+      <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+      <h2>Something else in mind?</h2>
+      <p>These are what we demo today — but no domain is off the table. If your problem doesn't fit a box, that's our favourite kind. We build <strong>custom software, automation and AI</strong> for any industry.</p>
+      <span class="svc-cta">Tell us what you need →</span>
+    </a>
 
   </div>
 
