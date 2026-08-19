@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>A Day at Google Cloud Summit: Builder Connect 2026 — Notes on Agent Architecture &amp; Enterprise AI | Building10X</title>
 <meta name="description" content="Reflections from Google Cloud Summit: Builder Connect 2026 in Delhi — technical takeaways on agent architecture, grounding, and the gap between AI capability and enterprise adoption.">
-<meta name="author" content="Rohan Sharma, Building10X">
+<meta name="author" content="Building10X">
 <meta name="theme-color" content="#0a0c0e">
 <link rel="canonical" href="https://building10x.com/blog/google-cloud-summit-builder-connect-2026.html">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark';}catch(e){}</script>
@@ -22,9 +22,9 @@
 <meta property="og:title" content="A Day at Google Cloud Summit: Builder Connect — Notes on Agent Architecture &amp; Enterprise AI">
 <meta property="og:description" content="Reflections from Delhi, June 2026 — technical takeaways on agent architecture, grounding, and the gap between AI capability and enterprise adoption.">
 <meta property="og:site_name" content="Building10X">
-<meta property="og:image" content="https://building10x.com/blog/blog-images-gcs/hero-rohan-builder-connect.jpg">
-<meta property="og:image:alt" content="Rohan Sharma at Google Cloud Summit: Builder Connect India 2026 in Delhi.">
-<meta property="article:author" content="Rohan Sharma">
+<meta property="og:image" content="https://building10x.com/blog/blog-images-gcs/panel-assistants-to-agents.jpg">
+<meta property="og:image:alt" content="A panel discussion at Google Cloud Summit: Builder Connect 2026 in Delhi.">
+<meta property="article:author" content="Building10X">
 <meta property="article:section" content="Insights">
 <meta property="article:tag" content="Agent architecture">
 <meta property="article:tag" content="Google Cloud">
@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="A Day at Google Cloud Summit: Builder Connect — Notes on Agent Architecture &amp; Enterprise AI">
 <meta name="twitter:description" content="Reflections from Delhi, June 2026 — technical takeaways on agent architecture, grounding, and the gap between AI capability and enterprise adoption.">
-<meta name="twitter:image" content="https://building10x.com/blog/blog-images-gcs/hero-rohan-builder-connect.jpg">
+<meta name="twitter:image" content="https://building10x.com/blog/blog-images-gcs/panel-assistants-to-agents.jpg">
 
 <!-- BlogPosting structured data -->
 <script type="application/ld+json">
@@ -43,13 +43,13 @@
   "@type": "BlogPosting",
   "headline": "A Day at Google Cloud Summit: Builder Connect",
   "description": "Reflections from Google Cloud Summit: Builder Connect 2026 in Delhi — technical takeaways on agent architecture, grounding, and the gap between AI capability and enterprise adoption.",
-  "author": { "@type": "Person", "name": "Rohan Sharma", "url": "https://building10x.com" },
+  "author": { "@type": "Organization", "name": "Building10X", "url": "https://building10x.com" },
   "publisher": {
     "@type": "Organization",
     "name": "Building10X",
     "url": "https://building10x.com"
   },
-  "image": "https://building10x.com/blog/blog-images-gcs/hero-rohan-builder-connect.jpg",
+  "image": "https://building10x.com/blog/blog-images-gcs/panel-assistants-to-agents.jpg",
   "datePublished": "2026-06-06",
   "dateModified": "2026-07-08",
   "mainEntityOfPage": "https://building10x.com/blog/google-cloud-summit-builder-connect-2026.html"
@@ -413,9 +413,9 @@
   <h1 class="article-title">A Day at Google Cloud Summit: Builder Connect</h1>
   <p class="article-deck">Reflections from Delhi, June 2026 — technical takeaways on agent architecture, grounding, and the gap between AI capability and enterprise adoption.</p>
   <div class="article-meta">
-    <span class="m-author">Rohan Sharma</span>
+    <span class="m-author">Building10X</span>
     <span class="m-dot">·</span>
-    <span>Founder, Building10X</span>
+    <span>Insights</span>
     <span class="m-dot">·</span>
     <span>Yashobhoomi, Delhi</span>
     <span class="m-dot">·</span>
@@ -425,8 +425,8 @@
 
 <!-- ============ HERO ============ -->
 <div class="hero-img">
-  <div class="hero-frame" style="--hero-bg:url('./blog-images-gcs/hero-rohan-builder-connect.jpg')">
-    <img src="./blog-images-gcs/hero-rohan-builder-connect.jpg" width="1536" height="2000" fetchpriority="high" decoding="async" alt="Rohan Sharma at Google Cloud Summit: Builder Connect India 2026, standing beneath the wooden Builder Connect signage at Yashobhoomi, Delhi.">
+  <div class="hero-frame" style="--hero-bg:url('./blog-images-gcs/panel-assistants-to-agents.jpg')">
+    <img src="./blog-images-gcs/panel-assistants-to-agents.jpg" width="1500" height="2000" fetchpriority="high" decoding="async" alt="A panel discussion at Google Cloud Summit: Builder Connect 2026 with five industry speakers on stage, backdrop featuring India Gate imagery and Google Cloud branding.">
   </div>
 </div>
 
@@ -443,14 +443,6 @@
     <p>The theme running through nearly every session was the transition from AI <em>assistants</em> — reactive, question-answering systems — to AI <em>agents</em> that make decisions, execute workflows, and coordinate with other agents autonomously.</p>
 
     <p>This isn't a semantic distinction. It's an architectural one. And the entire industry conversation is now about how to make that transition reliably.</p>
-
-    <!-- IMAGE 2 — panel discussion -->
-    <figure class="body-img">
-      <div class="body-frame" style="--body-bg:url('./blog-images-gcs/panel-assistants-to-agents.jpg')">
-        <img src="./blog-images-gcs/panel-assistants-to-agents.jpg" width="1500" height="2000" loading="lazy" decoding="async" alt="A panel discussion at Google Cloud Summit: Builder Connect 2026 with five industry speakers on stage, backdrop featuring India Gate imagery and Google Cloud branding.">
-      </div>
-      <figcaption>The industry conversation is shifting from “what can this model do” to “how do we ship agents that don't quietly break in production.”</figcaption>
-    </figure>
 
     <h2>What Stood Out Technically</h2>
 
@@ -509,15 +501,7 @@
       <li>Agent-to-agent communication (A2A) and MCP are the connective tissue worth learning now</li>
     </ul>
 
-    <p>One part of the day the agenda doesn't capture: the conversations off-stage. Good to connect with <strong>Mahanaaryaman Scindia</strong>, Co-Founder of Ethara AI, who spoke on the shift from assistants to agents — a conversation I hope to pick up again.</p>
-
-    <!-- IMAGE 6 — with Mahanaaryaman Scindia -->
-    <figure class="body-img">
-      <div class="body-frame" style="--body-bg:url('./blog-images-gcs/rohan-mahanaaryaman-scindia-builder-connect.jpg')">
-        <img src="./blog-images-gcs/rohan-mahanaaryaman-scindia-builder-connect.jpg" width="815" height="1194" loading="lazy" decoding="async" alt="Rohan Sharma with Mahanaaryaman Scindia, Co-Founder of Ethara AI, at Google Cloud Summit: Builder Connect 2026 in Delhi.">
-      </div>
-      <figcaption>With Mahanaaryaman Scindia, Co-Founder of Ethara AI, at Builder Connect.</figcaption>
-    </figure>
+    <p>One part of the day the agenda doesn't capture: the conversations off-stage — including a good exchange with <strong>Mahanaaryaman Scindia</strong>, Co-Founder of Ethara AI, on the shift from assistants to agents, the same thesis that ran through the main sessions.</p>
 
     <h2>Closing Thought</h2>
 
@@ -605,7 +589,7 @@
   });
 </script>
 
-<a class="wa-float" href="https://wa.me/919650247027?text=Hi%20Rohan%2C%20I%20saw%20Building10X%20and%20wanted%20to%20talk" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<a class="wa-float" href="https://wa.me/919650247027?text=Hi%2C%20I%20saw%20Building10X%20and%20wanted%20to%20talk" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16.004 0h-.008C7.174 0 .002 7.174.002 16c0 3.5 1.128 6.744 3.045 9.378L1.05 31.13l5.96-1.905A15.9 15.9 0 0 0 16.004 32C24.83 32 32 24.826 32 16S24.83 0 16.004 0zm9.318 22.594c-.386 1.09-1.92 1.995-3.143 2.26-.836.178-1.928.32-5.604-1.204-4.704-1.948-7.733-6.728-7.969-7.038-.226-.31-1.9-2.53-1.9-4.826 0-2.295 1.166-3.42 1.636-3.9.386-.394.92-.574 1.434-.574.166 0 .315.008.45.015.386.017.58.04.835.65.317.764 1.09 2.652 1.182 2.846.094.193.188.456.06.766-.12.32-.226.46-.452.715-.226.255-.44.45-.666.724-.207.24-.44.498-.18.946.26.44 1.156 1.906 2.48 3.087 1.71 1.524 3.13 2.003 3.625 2.21.367.153.804.117 1.072-.17.34-.367.755-.976 1.178-1.576.3-.43.68-.482 1.078-.332.406.14 2.578 1.214 3.02 1.434.44.22.732.328.84.512.107.184.107 1.062-.28 2.152z" fill="#fff"/></svg>
 </a>
 <!-- Cloudflare Web Analytics (cookieless) -->
